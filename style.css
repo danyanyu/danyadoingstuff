@@ -14,7 +14,7 @@ body{
     color: var(--darkest);
     margin: 0px;
     min-height: 100vh;
-    width: 100%;
+    width: 100vw;
     display: flex;
     flex-direction: column;
     background-color: white;
@@ -130,7 +130,7 @@ header h1{
 main{
     background-color: transparent;/*#9caebb;*/
     flex-grow: 1;
-    width: 100%; /*calc(100vw - (100vw - 100%));*/
+    width: calc(100vw - (100vw - 100%));/**/
     text-align: center;
     color: var(--darkest);
     overflow-x: hidden;
@@ -144,6 +144,7 @@ main .description{
     margin: 0 auto;
     max-width: 720px;
     line-height: 1.6;
+    box-sizing: border-box;
 }
 @media screen and (max-width: 600px) {
     main .description br {
