@@ -12,14 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;500&family=Lobster&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <script>
-        function Show(arg){
-                document.getElementById(arg).style.display='flex';
-        }
-        function Hide(arg){
-            document.getElementById(arg).style.display='none';
-        }
-    </script>
+    <script src="./utils.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -45,62 +38,115 @@
             </div>
             </div>
     <main id="main">
-        <div class="card-container">
-            
-                <img class="Image" src="/resources/train.png" onclick="Show('1')"/>
-                <div class="ImageFS" id="1" onclick="Hide('1')"><img class="ImageFull"
-                    loading="lazy" src="/resources/train.png" />
-                <br>click anywhere to close
-                </div>
-            
-                <img class="Image" src="/resources/painting-sep.png" onclick="Show('2')"/>
-                <div class="ImageFS" id="2" onclick="Hide('2')"><img class="ImageFull"
-                    loading="lazy" src="/resources/painting-sep.png" />
-                <br>click anywhere to close
-                </div>
-            
-                <img class="Image" src="/resources/myhouse3.png" onclick="Show('3')"/>
-                <div class="ImageFS" id="3" onclick="Hide('3')"><img class="ImageFull"
-                    loading="lazy" src="/resources/myhouse3.png" />
-                <br>click anywhere to close
-                </div>
-            
-                <img class="Image" src="/resources/japan3.png" onclick="Show('4')"/>
-                <div class="ImageFS" id="4" onclick="Hide('4')"><img class="ImageFull"
-                    loading="lazy" src="/resources/japan3.png" />
-                <br>click anywhere to close
-                </div>
-            
-                <img class="Image" src="/resources/hands2.png" onclick="Show('5')"/>
-                <div class="ImageFS" id="5" onclick="Hide('5')"><img class="ImageFull"
-                    loading="lazy" src="/resources/hands2.png" />
-                <br>click anywhere to close
-                </div>
-            
-                <img class="Image" src="/resources/hands1.png" onclick="Show('6')"/>
-                <div class="ImageFS" id="6" onclick="Hide('6')"><img class="ImageFull"
-                    loading="lazy" src="/resources/hands1.png" />
-                <br>click anywhere to close
-                </div>
-            
-                <img class="Image" src="/resources/whitenina.png" onclick="Show('7')"/>
-                <div class="ImageFS" id="7" onclick="Hide('7')"><img class="ImageFull"
-                    loading="lazy" src="/resources/whitenina.png" />
-                <br>click anywhere to close
-                </div>
-            
-                <img class="Image" src="/resources/fancy.png" onclick="Show('8')"/>
-                <div class="ImageFS" id="8" onclick="Hide('8')"><img class="ImageFull"
-                    loading="lazy" src="/resources/fancy.png" />
-                <br>click anywhere to close
-                </div>
-        </div>
+        <div class="description">Я писал код на Python для обработки изображений,<br> пробовал некоторые статичные и динамические эффекты.<br>
+            Таким образом мне удалось поиграться с матричными свертками,<br>
+            реализовать чужие идеи для эффектов, склеить необычные видео из обработанных кадров.</div>
+        <ul>
+            <li>Преобразование в пиксель-арт, квантование цветов</li>
+            <div class="card-container">
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/train.png" 
+                            width="1200" height="800" 
+                            alt="Поезд на закате" />
+                    </div>
+                    <figcaption class="photo-caption">Пиксель-арт в сжатой цветовой палитре</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/painting-sep.png" 
+                            width="1200" height="800" 
+                            alt="Поезд на закате" />
+                    </div>
+                    <figcaption class="photo-caption">Пиксель-арт в палитре сепия</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/myhouse3.png" 
+                            width="1200" height="800"/>
+                    </div>
+                    <figcaption class="photo-caption">Пиксель-арт в палитре Robot</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/japan3.png" 
+                            width="1200" height="800"/>
+                    </div>
+                    <figcaption class="photo-caption">Пиксель-арт в палитре сепия</figcaption>
+                </figure>
+            </div>
+            <li>Детекция границ</li>
+            <div class="card-container">
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/whitenina.png" 
+                            width="1200" height="800"/>
+                    </div>
+                    <figcaption class="photo-caption">Широкоформатный арт с Нингуан, с помощью фильтра выделена часть оригинального лайн-арта</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/fancy.png" 
+                            width="1200" height="800"/>
+                    </div>
+                    <figcaption class="photo-caption">Применение фильтра на основе разницы гессианов к моему рисунку</figcaption>
+                </figure>
+            </div>
+            <li>Сортировка пикселей по цветам</li>
+            <div class="card-container">
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <video class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/hands.mp4" 
+                            width="1200" height="800"
+                            autoplay loop muted playsinline></video>
+                    </div>
+                    <figcaption class="photo-caption">Обложка sadwrist - V E R N I S, последовательности пикселей сортируются по яркости в случайных строках, параметры эффекта меняются со временем</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/hands1.png" 
+                            width="1200" height="800"/>
+                    </div>
+                    <figcaption class="photo-caption">Обложка sadwrist - V E R N I S, промежуточный кадр</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <video class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/deadcrowcar.mp4" 
+                            width="1200" height="800"
+                            autoplay loop muted playsinline></video>
+                    </div>
+                    <figcaption class="photo-caption">Обложка Deadcrow - Arrival, сортировка происходит вблизи наиболее светлых участков</figcaption>
+                </figure>
+        </ul>
     </main>
+    <div class="ImageFS" id="modal">
+        <img class="ImageFull" id="modalImg" src="" />
+        <video class="ImageFull" id="modalVideo" autoplay loop muted playsinline style="display: none;"></video>
+        <br>click anywhere to close
+    </div>
     <footer>
-        <div class="palette" id="p1"></div>
-        <div class="palette" id="p2"></div>
-        <div class="palette" id="p3"></div>
-        <div class="palette" id="p4"></div>
+        <div class="palette" id="p1" data-trigger="20"></div>
+        <div class="palette" id="p2" data-trigger="40"></div>
+        <div class="palette" id="p3" data-trigger="60"></div>
+        <div class="palette" id="p4" data-trigger="80"></div>
         <div class="palette" id="p5"></div>
         <div class="palette" id="p6"></div>
     </footer>

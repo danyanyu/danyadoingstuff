@@ -14,13 +14,19 @@ body{
     color: var(--darkest);
     margin: 0px;
     min-height: 100vh;
-    width: calc(100vw - (100vw - 100%));
+    width: 100%;
     display: flex;
     flex-direction: column;
+    background-color: white;
+    --top-card-bg: var(--bluish);
+    --bottom-card-bg: var(--bluish);
+    --current-caption-color: var(--darkest);
+    z-index: 1;
 }
 
 
 header{
+    z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -89,6 +95,7 @@ header h1{
     width: 100%;
     top: 0;
     left: 0;
+    z-index: 10;
 }
 .buttonRow{
     display: flex;
@@ -121,11 +128,32 @@ header h1{
 }
 
 main{
-    background-color: #9caebb;
+    background-color: transparent;/*#9caebb;*/
     flex-grow: 1;
-    width: calc(100vw - (100vw - 100%));
+    width: 100%; /*calc(100vw - (100vw - 100%));*/
     text-align: center;
     color: var(--darkest);
+    overflow-x: hidden;
+    z-index: 1;
+}
+
+main .description{
+    width: 100%;
+    font-size: 1.15em;
+    padding: 2% 4%;
+    margin: 0 auto;
+    max-width: 720px;
+    line-height: 1.6;
+}
+@media screen and (max-width: 600px) {
+    main .description br {
+        display: none;
+    }
+}
+main ul{
+    font-size: 1.5em;
+    padding-left: 0;
+    margin-bottom: 50px;
 }
 main .abz{
     width: auto;
@@ -144,34 +172,120 @@ main .abz .socials:visited{
     color: #433d4c;
 }
 .card-container{
-    max-width: calc(100vw - (100vw - 100%));
-    width: 96%;
-    columns: 3;
+    display: flex;
+    width: 100%;
+    gap: 20px;
     background: transparent;
-    padding-left: 2%;
-    padding-right: 2%;
+    padding: 1% 2%;
+    box-sizing: border-box;
+    align-items: flex-start;
 }
 
-@media screen and (max-width: 500px){
-    .card-container{
-        columns: 1;
-    }
+.masonry-col {
+    min-width: 0;
+    flex: 1; /* все колонки одинаковой ширины */
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* расстояние между картинками по вертикали */
 }
 
-@media screen and (min-width: 501px) and (max-width: 1000px){
-    .card-container{
-        columns: 2;
-    }
+.Image {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-sizing: border-box;
+    background-color: var(--current-card-bg);
+    padding: 4%;
+    padding-bottom: 12%;
+    cursor: pointer;
+    transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), 
+                opacity 0.3s ease;
 }
 
-.Image{
-    width: fit-content;
-    max-width: calc(100vw - (100vw - 90%));
-    background-color: var(--darkest);
-    padding: 2%;
-    padding-bottom: 10%;
-    margin: 1%;
+.card-container > .photo-card {
+    opacity: 0;
+    width: 33.33%; /* резервируем примерную ширину колонки */
 }
+
+.masonry-col .photo-card {
+    opacity: 1;
+    width: 100%;
+}
+
+.photo-card {
+    margin: 0; /* сбрасываем стандартные отступы тега figure */
+    box-sizing: border-box;
+    background-color: var(--current-card-bg);
+    padding: 4% 4% 0 4%; /* отступы сверху и по бокам, снизу место займет подпись */
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* легкая тень для объема карточки */
+
+    background-image: linear-gradient(
+        to bottom,
+        var(--top-card-bg) 50%,
+        var(--bottom-card-bg) 50%
+    );
+    background-size: 100% 200%;
+    background-position: 0% 0%;
+    opacity: 0;
+    width: 33.33%;
+}
+.photo-card.prep-up {
+    transition: none;
+    background-position: 0% 0%;
+}
+.photo-card.prep-down {
+    transition: none;
+    background-position: 0% 100%;
+}
+.photo-card.anim-up {
+    transition: background-position 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    background-position: 0% 100%;
+}
+.photo-card.anim-down {
+    transition: background-position 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    background-position: 0% 0%;
+}
+.photo-frame {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.photo-frame .Image {
+    width: 100%;
+    height: auto;
+    display: block;
+    padding: 0;
+    transition: filter 0.45s ease, transform 0.45s ease;
+}
+.photo-frame .Image.lazy-blur {
+    filter: blur(15px);
+    transform: scale(1.06);
+}
+.photo-frame video.Image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+.photo-caption {
+    min-height: 36px; /* сохраняет классическую широкую полосу снизу, даже если текста нет */
+    padding: 10px 4px 12px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    color: var(--current-caption-color);
+    transition: color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+}
+
 .ImageFS{
     width: calc(100vw - (100vw - 100%));
     height: 100vh;
@@ -183,7 +297,13 @@ main .abz .socials:visited{
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    display: none;
+    
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* чтобы сквозь невидимое окно можно было кликать по сайту */
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+
     color: white;
     font-size: 0.8em;
     font-weight: 400;
@@ -191,13 +311,26 @@ main .abz .socials:visited{
     justify-content: center;
     flex-direction: column;
 }
+.ImageFS.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
 .ImageFull{
     z-index: 110;
     opacity: 1.5;
     width: auto;
     height: auto;
-    max-width: calc(100vw - (100vw - 100%) - 10%);
-    max-height: 80vh;
+    max-width: 90%;
+    max-height: 90vh;
+
+    transform: scale(0.94);
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ImageFS.active .ImageFull {
+    transform: scale(1);
 }
 
 footer{
@@ -205,7 +338,31 @@ footer{
     height: 10vh;
     width: 100%;
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
 }
+
+.bg-curtain-container {
+    position: fixed;
+    inset: 0; /* растягивается на весь экран */
+    z-index: -1; /* находится строго за контентом и футером */
+    pointer-events: none;
+    overflow: hidden;
+}
+.bg-curtain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateY(100%); /* изначально спрятан за нижним краем экрана */
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+.bg-curtain.active {
+    transform: translateY(0);
+}
+
 #p1{background-color: white;
     width: 100%; height: 9%;
 }
