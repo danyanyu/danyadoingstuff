@@ -14,7 +14,7 @@ body{
     color: var(--darkest);
     margin: 0px;
     min-height: 100vh;
-    width: 100vw;
+    width: 100%;
     display: flex;
     flex-direction: column;
     background-color: white;
@@ -130,7 +130,7 @@ header h1{
 main{
     background-color: transparent;/*#9caebb;*/
     flex-grow: 1;
-    width: calc(100vw - (100vw - 100%));/**/
+    width: 100%;
     text-align: center;
     color: var(--darkest);
     overflow-x: hidden;
