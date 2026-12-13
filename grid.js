@@ -150,14 +150,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /*galleries.forEach(gallery => {
-        gallery.images.forEach(img => {
-            if (!img.complete) {
-                img.addEventListener('load', () => renderAllMasonry(true));
-            }
-        });
-    });*/
+    let masonryQueued = false;
 
-    window.addEventListener('resize', () => renderAllMasonry(false));
-    renderAllMasonry(true);
+    function scheduleMasonry(force = false) {
+        if (masonryQueued) return;
+        masonryQueued = true;
+        requestAnimationFrame(() => {
+            masonryQueued = false;
+            renderAllMasonry(force);
+        });
+    }
+
+    window.addEventListener('resize', () => scheduleMasonry(false));
+    scheduleMasonry(true);
 });
