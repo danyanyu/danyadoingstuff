@@ -4,21 +4,88 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalImg = document.getElementById('modalImg');
     const modalVideo = document.getElementById('modalVideo');
 
-    function openModal(src, isVideo = false) {
+    function openModal(media) {
         if (!modal) return;
 
+        const isVideo = media.tagName === 'VIDEO';
+        const fullSrc = media.dataset.src || media.src;
+        const el = media.matches('img, video') ? media : media.querySelector('img, video');
+
+        const attrW = parseFloat(el?.getAttribute('width'));
+        const attrH = parseFloat(el?.getAttribute('height'));
+
+        const w = attrW || el?.naturalWidth || el?.videoWidth || 16;
+        const h = attrH || el?.naturalHeight || el?.videoHeight || 9;
+        const ratio = `${w} / ${h}`;
+        //console.log(w, h);
+        const maxW = window.innerWidth * 0.9;
+        const maxH = window.innerHeight * 0.8;
+        const scale = Math.min(maxW / w, maxH / h);
+        const boxW = `${Math.round(w * scale)}px`;
+        const boxH = `${Math.round(h * scale)}px`;
+
         if (isVideo && modalVideo) {
-            modalImg.style.display = 'none';
+            if (modalImg) {
+                modalImg.style.display = 'none';
+                modalImg.style.width = '';
+                modalImg.style.height = '';
+                modalImg.classList.remove('is-loading');
+            }
             modalVideo.style.display = 'block';
-            modalVideo.src = src;
-            modalVideo.play().catch(() => {});
+            modalVideo.style.aspectRatio = '';
+            modalVideo.style.width = boxW;
+            modalVideo.style.height = boxH;
+            modalVideo.poster = media.getAttribute('poster') || '';
+            modalVideo.classList.add('is-loading');
+            modalVideo.src = fullSrc;
+
+            modalVideo.onloadeddata = () => {
+                modalVideo.style.width = '';
+                modalVideo.style.height = '';
+                requestAnimationFrame(() => {
+                    modalVideo.classList.remove('is-loading');
+                });
+                modalVideo.play().catch(() => {});
+            };
         } else if (modalImg) {
             if (modalVideo) {
                 modalVideo.pause();
                 modalVideo.style.display = 'none';
+                modalVideo.style.width = '';
+                modalVideo.style.height = '';
+                modalVideo.removeAttribute('poster');
+                modalVideo.classList.remove('is-loading');
             }
             modalImg.style.display = 'block';
-            modalImg.src = src;
+            modalImg.style.aspectRatio = '';
+            modalImg.style.width = boxW;
+            modalImg.style.height = boxH;
+            
+            const isStillPreview = Boolean(media.dataset.src) || media.src.startsWith('data:image/');
+            
+            if (isStillPreview) {
+                // Оригинал ещё не догрузился: сразу показываем растянутое размытое превью
+                modalImg.src = media.src;
+                modalImg.classList.add('is-loading');
+
+                const loader = new Image();
+                loader.src = fullSrc;
+                loader.onload = () => {
+                    if (modal.classList.contains('active')) {
+                        modalImg.src = fullSrc;
+                        modalImg.style.width = '';
+                        modalImg.style.height = '';
+                        requestAnimationFrame(() => {
+                            modalImg.classList.remove('is-loading');
+                        });
+                    }
+                };
+            } else {
+                requestAnimationFrame(() => {
+                    modalImg.classList.remove('is-loading');
+                });
+                modalImg.src = fullSrc;
+            }
         }
         modal.classList.add('active');
     }
@@ -28,8 +95,14 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.classList.remove('active');
         setTimeout(() => {
             if (!modal.classList.contains('active')) {
-                if (modalImg) modalImg.src = '';
+                if (modalImg) {
+                    modalImg.classList.remove('is-loading')
+                    modalImg.style.width = '';
+                    modalImg.style.height = '';
+                    modalImg.src = '';
+                }
                 if (modalVideo) {
+                    modalVideo.removeAttribute('poster')
                     modalVideo.pause();
                     modalVideo.src = '';
                 }
@@ -71,10 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     fullImg.onload = () => {
                         media.src = fullSrc;
                         media.classList.remove('lazy-blur');
-                        renderAllMasonry(true);// перерассчет при загрузке медиа
+                        media.removeAttribute('data-src');
+                        //renderAllMasonry(true);// перерассчет при загрузке медиа
                     };
                 }
-                media.removeAttribute('data-src');
             }
             observer.unobserve(media);
         });
@@ -94,8 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // При клике открываем полноразмерное фото (из data-src, если еще не прогрузилось, или из src)
             card.addEventListener('click', () => {
-                const isVideo = media.tagName === 'VIDEO';
-                openModal(media.dataset.src || media.src, isVideo);
+                openModal(media);
             });
         });
 
