@@ -166,6 +166,7 @@ main .description{
 .remark{
     width: 100%;
     font-size: 0.8em;
+    font-weight: 400;
     padding: 5px 5px;
     margin: 5px auto;
     max-width: 700px;
@@ -179,6 +180,7 @@ main .description{
 }
 main ul{
     font-size: 1.5em;
+    font-weight: 600;
     padding-left: 0;
     margin-bottom: 50px;
 }

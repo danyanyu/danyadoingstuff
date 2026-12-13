@@ -7,7 +7,7 @@
     box-sizing: border-box;
 }
 .map-frame {
-    width: 60%;
+    width: 90%;
     height: 80vh;
     margin: 24px auto;
     overflow: hidden;
