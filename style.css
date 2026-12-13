@@ -163,6 +163,15 @@ main .description{
     line-height: 1.6;
     box-sizing: border-box;
 }
+.remark{
+    width: 100%;
+    font-size: 0.8em;
+    padding: 5px 5px;
+    margin: 5px auto;
+    max-width: 700px;
+    line-height: 1.2;
+    box-sizing: border-box;
+}
 @media screen and (max-width: 600px) {
     main .description br {
         display: none;

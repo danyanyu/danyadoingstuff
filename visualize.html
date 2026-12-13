@@ -7,6 +7,7 @@
     <title>danyadoingstuff</title>
     <link rel="icon" type="image/png" href="resources/icon.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="map.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +41,33 @@
             </div>
             </div>
     <main id="main">
-        
+        <div class="description">В разное время мне приходилось строить графики, создавать анимации и интерактивные карты.<br> В этом разделе я хочу поделиться избранными результатами моей работы.</div>
+        <ul>
+            <li>Карта крупнейших ЦОД России</li>
+            <div class="remark">открытые источники, Python + Folium + кастомные компоненты: фильтр компаний и кнопка для экспорта карты с рисунками в html-документ</div>
+            <div class="map-frame">
+                <iframe
+                    class="folium-map"
+                    src="./datacenter_only.html"
+                    title="Интерактивная карта"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <li>Карта воздушных тревог на территории России в 2026 году</li>
+            <div class="remark">Данные взяты из ежедневных сводок МО РФ, в которых указаны субъекты, над территорией которых были сбиты БпЛА в течение дня или ночи</div>
+            <div class="remark">Python + Folium + кастомный компонент шкалы времени</div>
+            <div class="remark">Данные об окнах тревоги и границы регионов встроены в html-файл карты</div>
+            <div class="map-frame">
+                <iframe
+                    class="folium-map"
+                    src="./air_alerts_map.html"
+                    title="Интерактивная карта"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </ul>
     </main>
     <footer>
         <div class="palette" id="p1" data-trigger="20"></div>
