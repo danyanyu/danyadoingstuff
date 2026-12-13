@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;500&family=Lobster&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <script src="./utils.js" crossorigin="anonymous"></script>
+    <script src="./utils.js" defer></script>
 </head>
 
 <body>
@@ -39,8 +39,8 @@
             </div>
     <main id="main">
         <div class="description">Я писал код на Python для обработки изображений,<br> пробовал некоторые статичные и динамические эффекты.<br>
-            Таким образом мне удалось поиграться с матричными свертками,<br>
-            реализовать чужие идеи для эффектов, склеить необычные видео из обработанных кадров.</div>
+            Таким образом мне удалось "пощупать" матричные свертки,<br>
+            реализовать понравившиеся идеи для эффектов, склеить видео из обработанных кадров.</div>
         <ul>
             <li>Преобразование в пиксель-арт, квантование цветов</li>
             <div class="card-container">
@@ -134,7 +134,49 @@
                             autoplay loop muted playsinline></video>
                     </div>
                     <figcaption class="photo-caption">Обложка Deadcrow - Arrival, сортировка происходит вблизи наиболее светлых участков</figcaption>
+                </figure> 
+            </div>               
+            <li>Прочее баловство</li>
+            <div class="card-container">
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/bayer.jpg" 
+                            width="1200" height="800"/>
+                    </div>
+                    <figcaption class="photo-caption">Упорядоченный дизеринг с помощью матрицы Байера - может использоваться для создания схем вышивки</figcaption>
                 </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <img class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/collage.png" 
+                            width="1200" height="800">
+                    </div>
+                    <figcaption class="photo-caption">Коллаж из обложек к музыке sadwrist - знакомство с Pillow и особенностями отрисовки unicode-символов</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <video class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/lera2.mp4" 
+                            width="1200" height="800"
+                            autoplay loop muted playsinline></video>
+                    </div>
+                    <figcaption class="photo-caption">Скриншот с женой, эффектом мерцания и бегущей горизонтальной полосой</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <div class="photo-frame">
+                        <video class="Image lazy-blur" 
+                            src="data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=" 
+                            data-src="./resources/vanis0.mp4" 
+                            width="1200" height="800"
+                            autoplay loop muted playsinline></video>
+                    </div>
+                    <figcaption class="photo-caption">Клип из vanis.io с эффектом помех</figcaption>
+                </figure>
+            </div>
         </ul>
     </main>
     <div class="ImageFS" id="modal">

@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     media.addEventListener('loadeddata', () => {
                         media.classList.remove('lazy-blur');
                         media.play().catch(() => {}); // запускаем воспроизведение
+                        renderAllMasonry(true);// перерассчет при загрузке медиа
                     }, { once: true });
                 } else {
                     const fullImg = new Image();
@@ -70,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     fullImg.onload = () => {
                         media.src = fullSrc;
                         media.classList.remove('lazy-blur');
+                        renderAllMasonry(true);// перерассчет при загрузке медиа
                     };
                 }
                 media.removeAttribute('data-src');
@@ -139,6 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 columns[minColIndex].appendChild(card);
+                //console.log("added image "+media.getAttribute("data-src")+" to column "+minColIndex+" with height "+ colHeights[minColIndex])
 
                 const w = Number(media.getAttribute('width')) || img.naturalWidth || 1;
                 const h = Number(media.getAttribute('height')) || img.naturalHeight || 1;
@@ -182,6 +185,9 @@ document.addEventListener('DOMContentLoaded', () => {
         curtain.className = 'bg-curtain';
         curtain.style.backgroundColor = getComputedStyle(stripe).backgroundColor;
         curtain.style.zIndex = index + 1;
+        const duration = 1.0 + (index * 0.6);
+        curtain.style.transitionDuration = `${duration}s`;
+
         curtainContainer.appendChild(curtain);
 
         // Берем цвет рамки на 2 полоски ниже (index + 2), если не вышли за пределы массива
@@ -195,7 +201,8 @@ document.addEventListener('DOMContentLoaded', () => {
             trigger: Number(stripe.dataset.trigger),
             curtain: curtain,
             cardColor: cardColor,
-            captionColor: captionColor
+            captionColor: captionColor,
+            duration: `${duration}s`
         });
     });
     layers.sort((a, b) => a.trigger - b.trigger);
@@ -239,12 +246,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let activeCardColor = baseCardColor;
         let activeCaptionColor = baseCaptionColor;
+        let activeDuration = '0.55s';
 
         const isGoingDown = scrollPercent >= lastScrollPercent;
         lastScrollPercent = scrollPercent;
 
         layers.forEach(layer => {
             if (scrollPercent >= layer.trigger) {
+                activeDuration = layer.duration;
                 layer.curtain.classList.add('active');
                 activeCardColor = layer.cardColor;
                 activeCaptionColor = layer.captionColor;
@@ -254,6 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (activeCardColor !== lastCardColor) {
+            document.body.style.setProperty('--wave-duration', activeDuration);
             animateCardWave(lastCardColor, activeCardColor, isGoingDown);
             document.body.style.setProperty('--current-caption-color', activeCaptionColor);
             lastCardColor = activeCardColor;
